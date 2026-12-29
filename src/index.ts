@@ -20,6 +20,7 @@ export default function iteratorNextCallback<T, TReturn = unknown, TNext = unkno
 
   return function AsyncIterator(callback: Callback<T>): void {
     const result = (iterator as AsyncIterator<T, TReturn>).next();
+    // @ts-expect-error is-promise types describe its ES module build as CommonJS
     if (isPromise(result)) {
       result
         .then((result: IteratorResult<T>) => {
@@ -29,6 +30,7 @@ export default function iteratorNextCallback<T, TReturn = unknown, TNext = unkno
           callback(err);
         });
     } else {
+      // @ts-expect-error is-promise types describe its ES module build as CommonJS
       callback(undefined, result);
     }
   };
